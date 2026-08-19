@@ -1,0 +1,535 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "front.jpg"
+    },
+    "_meta": {
+      "title": "Reference — front"
+    }
+  },
+  "2": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "three_quarter_left.jpg"
+    },
+    "_meta": {
+      "title": "Reference — three_quarter_left"
+    }
+  },
+  "3": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "three_quarter_right.jpg"
+    },
+    "_meta": {
+      "title": "Reference — three_quarter_right"
+    }
+  },
+  "4": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "left_profile.jpg"
+    },
+    "_meta": {
+      "title": "Reference — left_profile"
+    }
+  },
+  "5": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "right_profile.jpg"
+    },
+    "_meta": {
+      "title": "Reference — right_profile"
+    }
+  },
+  "10": {
+    "class_type": "ImageScaleToTotalPixels",
+    "inputs": {
+      "upscale_method": "lanczos",
+      "megapixels": 0.35,
+      "resolution_steps": 1,
+      "image": [
+        "1",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Light reference resize — front"
+    }
+  },
+  "11": {
+    "class_type": "ImageScaleToTotalPixels",
+    "inputs": {
+      "upscale_method": "lanczos",
+      "megapixels": 0.35,
+      "resolution_steps": 1,
+      "image": [
+        "2",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Light reference resize — three_quarter_left"
+    }
+  },
+  "12": {
+    "class_type": "ImageScaleToTotalPixels",
+    "inputs": {
+      "upscale_method": "lanczos",
+      "megapixels": 0.35,
+      "resolution_steps": 1,
+      "image": [
+        "3",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Light reference resize — three_quarter_right"
+    }
+  },
+  "13": {
+    "class_type": "ImageScaleToTotalPixels",
+    "inputs": {
+      "upscale_method": "lanczos",
+      "megapixels": 0.35,
+      "resolution_steps": 1,
+      "image": [
+        "4",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Light reference resize — left_profile"
+    }
+  },
+  "14": {
+    "class_type": "ImageScaleToTotalPixels",
+    "inputs": {
+      "upscale_method": "lanczos",
+      "megapixels": 0.35,
+      "resolution_steps": 1,
+      "image": [
+        "5",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Light reference resize — right_profile"
+    }
+  },
+  "20": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "flux-2-klein-base-4b-fp8.safetensors",
+      "weight_dtype": "default"
+    },
+    "_meta": {
+      "title": "Flux.2 Klein 4B Base FP8"
+    }
+  },
+  "21": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_4b.safetensors",
+      "type": "flux2",
+      "device": "default"
+    },
+    "_meta": {
+      "title": "Qwen 3 4B text encoder"
+    }
+  },
+  "22": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "full_encoder_small_decoder.safetensors"
+    },
+    "_meta": {
+      "title": "Flux.2 VAE"
+    }
+  },
+  "23": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "Generate one photorealistic portrait of the exact same person shown in all five reference photos. Preserve facial proportions, eye spacing, nose, lips, jawline, hairline, age, natural skin texture and small asymmetries. Use the requested pose, camera angle, clothing, lighting and scene. Do not blend identities, beautify into a generic face, make skin doll-like, or over-smooth the face.",
+      "clip": [
+        "21",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Prompt"
+    }
+  },
+  "24": {
+    "class_type": "ConditioningZeroOut",
+    "inputs": {
+      "conditioning": [
+        "23",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Zero negative conditioning"
+    }
+  },
+  "25": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 60606060
+    },
+    "_meta": {
+      "title": "Seed"
+    }
+  },
+  "26": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "_meta": {
+      "title": "Euler sampler"
+    }
+  },
+  "27": {
+    "class_type": "Flux2Scheduler",
+    "inputs": {
+      "steps": 20,
+      "width": 768,
+      "height": 1024
+    },
+    "_meta": {
+      "title": "Flux.2 Base scheduler — 20 steps"
+    }
+  },
+  "28": {
+    "class_type": "EmptyFlux2LatentImage",
+    "inputs": {
+      "width": 768,
+      "height": 1024,
+      "batch_size": 1
+    },
+    "_meta": {
+      "title": "Output size — batch 1"
+    }
+  },
+  "30": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "10",
+        0
+      ],
+      "vae": [
+        "22",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Encode reference — front"
+    }
+  },
+  "40": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "23",
+        0
+      ],
+      "latent": [
+        "30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Identity conditioning + front"
+    }
+  },
+  "50": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "24",
+        0
+      ],
+      "latent": [
+        "30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Zero conditioning + front"
+    }
+  },
+  "31": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "11",
+        0
+      ],
+      "vae": [
+        "22",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Encode reference — three_quarter_left"
+    }
+  },
+  "41": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "40",
+        0
+      ],
+      "latent": [
+        "31",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Identity conditioning + three_quarter_left"
+    }
+  },
+  "51": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "50",
+        0
+      ],
+      "latent": [
+        "31",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Zero conditioning + three_quarter_left"
+    }
+  },
+  "32": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "12",
+        0
+      ],
+      "vae": [
+        "22",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Encode reference — three_quarter_right"
+    }
+  },
+  "42": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "41",
+        0
+      ],
+      "latent": [
+        "32",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Identity conditioning + three_quarter_right"
+    }
+  },
+  "52": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "51",
+        0
+      ],
+      "latent": [
+        "32",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Zero conditioning + three_quarter_right"
+    }
+  },
+  "33": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "13",
+        0
+      ],
+      "vae": [
+        "22",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Encode reference — left_profile"
+    }
+  },
+  "43": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "42",
+        0
+      ],
+      "latent": [
+        "33",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Identity conditioning + left_profile"
+    }
+  },
+  "53": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "52",
+        0
+      ],
+      "latent": [
+        "33",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Zero conditioning + left_profile"
+    }
+  },
+  "34": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "14",
+        0
+      ],
+      "vae": [
+        "22",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Encode reference — right_profile"
+    }
+  },
+  "44": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "43",
+        0
+      ],
+      "latent": [
+        "34",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Identity conditioning + right_profile"
+    }
+  },
+  "54": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "53",
+        0
+      ],
+      "latent": [
+        "34",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Zero conditioning + right_profile"
+    }
+  },
+  "60": {
+    "class_type": "CFGGuider",
+    "inputs": {
+      "model": [
+        "20",
+        0
+      ],
+      "positive": [
+        "44",
+        0
+      ],
+      "negative": [
+        "54",
+        0
+      ],
+      "cfg": 5.0
+    },
+    "_meta": {
+      "title": "Guidance"
+    }
+  },
+  "61": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "25",
+        0
+      ],
+      "guider": [
+        "60",
+        0
+      ],
+      "sampler": [
+        "26",
+        0
+      ],
+      "sigmas": [
+        "27",
+        0
+      ],
+      "latent_image": [
+        "28",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Generate — one image"
+    }
+  },
+  "62": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "61",
+        0
+      ],
+      "vae": [
+        "22",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Decode"
+    }
+  },
+  "63": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "IdentitySeed_Flux2Klein4B_Light",
+      "images": [
+        "62",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Save image"
+    }
+  }
+}

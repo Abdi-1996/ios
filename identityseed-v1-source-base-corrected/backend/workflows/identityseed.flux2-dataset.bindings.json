@@ -1,0 +1,20 @@
+{
+  "engine": "flux2-klein-4b-distilled-five-reference-dataset",
+  "prompt": { "node_id": "23", "input": "text" },
+  "width": [
+    { "node_id": "27", "input": "width" },
+    { "node_id": "28", "input": "width" }
+  ],
+  "height": [
+    { "node_id": "27", "input": "height" },
+    { "node_id": "28", "input": "height" }
+  ],
+  "seed": { "node_id": "25", "input": "noise_seed" },
+  "references": {
+    "front": { "node_id": "1", "input": "image" },
+    "three_quarter_left": { "node_id": "2", "input": "image" },
+    "three_quarter_right": { "node_id": "3", "input": "image" },
+    "left_profile": { "node_id": "4", "input": "image" },
+    "right_profile": { "node_id": "5", "input": "image" }
+  }
+}

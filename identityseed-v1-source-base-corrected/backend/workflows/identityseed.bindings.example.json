@@ -1,0 +1,17 @@
+{
+  "engine": "flux2-klein-4b-multi-reference",
+  "prompt": { "node_id": "REPLACE_PROMPT_NODE_ID", "input": "text" },
+  "width": [{ "node_id": "REPLACE_SIZE_NODE_ID", "input": "width" }],
+  "height": [{ "node_id": "REPLACE_SIZE_NODE_ID", "input": "height" }],
+  "seed": { "node_id": "REPLACE_SAMPLER_NODE_ID", "input": "seed" },
+  "identity_strength": { "node_id": "REPLACE_OPTIONAL_IDENTITY_STRENGTH_NODE_ID", "input": "weight" },
+  "references": {
+    "front": { "node_id": "REPLACE_FRONT_LOAD_IMAGE_NODE_ID", "input": "image" },
+    "three_quarter_left": { "node_id": "REPLACE_THREE_QUARTER_LEFT_LOAD_IMAGE_NODE_ID", "input": "image" },
+    "three_quarter_right": { "node_id": "REPLACE_THREE_QUARTER_RIGHT_LOAD_IMAGE_NODE_ID", "input": "image" },
+    "left_profile": { "node_id": "REPLACE_LEFT_PROFILE_LOAD_IMAGE_NODE_ID", "input": "image" },
+    "right_profile": { "node_id": "REPLACE_RIGHT_PROFILE_LOAD_IMAGE_NODE_ID", "input": "image" }
+  },
+  "requested_angle": { "node_id": "REPLACE_OPTIONAL_ANGLE_TEXT_NODE_ID", "input": "text" },
+  "anchor_image": { "node_id": "REPLACE_OPTIONAL_LEGACY_ANCHOR_NODE_ID", "input": "image" }
+}

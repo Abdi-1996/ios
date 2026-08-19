@@ -1,0 +1,6 @@
+# Optional local candidate ranking. Install this only when
+# IDENTITY_FACE_SCORER=insightface is enabled in backend/.env.
+numpy>=1.26,<3
+opencv-python>=4.10,<5
+insightface>=0.7.3,<1
+onnxruntime-gpu>=1.20,<2

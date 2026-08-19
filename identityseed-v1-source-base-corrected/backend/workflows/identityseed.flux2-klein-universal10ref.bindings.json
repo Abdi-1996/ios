@@ -1,0 +1,30 @@
+{
+  "engine": "flux2-klein-4b-base-universal-ten-reference-light",
+  "prompt": { "node_id": "23", "input": "text" },
+  "width": [
+    { "node_id": "27", "input": "width" },
+    { "node_id": "28", "input": "width" }
+  ],
+  "height": [
+    { "node_id": "27", "input": "height" },
+    { "node_id": "28", "input": "height" }
+  ],
+  "seed": { "node_id": "25", "input": "noise_seed" },
+  "references": {
+    "1": { "node_id": "1", "input": "image" },
+    "2": { "node_id": "2", "input": "image" },
+    "3": { "node_id": "3", "input": "image" },
+    "4": { "node_id": "4", "input": "image" },
+    "5": { "node_id": "5", "input": "image" },
+    "6": { "node_id": "6", "input": "image" },
+    "7": { "node_id": "7", "input": "image" },
+    "8": { "node_id": "8", "input": "image" },
+    "9": { "node_id": "9", "input": "image" },
+    "10": { "node_id": "10", "input": "image" }
+  },
+  "conditioning_chain": {
+    "positive_nodes": ["40", "41", "42", "43", "44", "45", "46", "47", "48", "49"],
+    "negative_nodes": ["50", "51", "52", "53", "54", "55", "56", "57", "58", "59"],
+    "guider": { "node_id": "60", "positive_input": "positive", "negative_input": "negative" }
+  }
+}

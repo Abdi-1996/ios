@@ -1,0 +1,895 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "reference_1.png"
+    },
+    "_meta": {
+      "title": "Reference 1"
+    }
+  },
+  "100": {
+    "class_type": "ImageScaleToTotalPixels",
+    "inputs": {
+      "upscale_method": "lanczos",
+      "megapixels": 0.35,
+      "resolution_steps": 1,
+      "image": [
+        "1",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Light reference resize 1"
+    }
+  },
+  "2": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "reference_2.png"
+    },
+    "_meta": {
+      "title": "Reference 2"
+    }
+  },
+  "101": {
+    "class_type": "ImageScaleToTotalPixels",
+    "inputs": {
+      "upscale_method": "lanczos",
+      "megapixels": 0.35,
+      "resolution_steps": 1,
+      "image": [
+        "2",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Light reference resize 2"
+    }
+  },
+  "3": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "reference_3.png"
+    },
+    "_meta": {
+      "title": "Reference 3"
+    }
+  },
+  "102": {
+    "class_type": "ImageScaleToTotalPixels",
+    "inputs": {
+      "upscale_method": "lanczos",
+      "megapixels": 0.35,
+      "resolution_steps": 1,
+      "image": [
+        "3",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Light reference resize 3"
+    }
+  },
+  "4": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "reference_4.png"
+    },
+    "_meta": {
+      "title": "Reference 4"
+    }
+  },
+  "103": {
+    "class_type": "ImageScaleToTotalPixels",
+    "inputs": {
+      "upscale_method": "lanczos",
+      "megapixels": 0.35,
+      "resolution_steps": 1,
+      "image": [
+        "4",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Light reference resize 4"
+    }
+  },
+  "5": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "reference_5.png"
+    },
+    "_meta": {
+      "title": "Reference 5"
+    }
+  },
+  "104": {
+    "class_type": "ImageScaleToTotalPixels",
+    "inputs": {
+      "upscale_method": "lanczos",
+      "megapixels": 0.35,
+      "resolution_steps": 1,
+      "image": [
+        "5",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Light reference resize 5"
+    }
+  },
+  "6": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "reference_6.png"
+    },
+    "_meta": {
+      "title": "Reference 6"
+    }
+  },
+  "105": {
+    "class_type": "ImageScaleToTotalPixels",
+    "inputs": {
+      "upscale_method": "lanczos",
+      "megapixels": 0.35,
+      "resolution_steps": 1,
+      "image": [
+        "6",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Light reference resize 6"
+    }
+  },
+  "7": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "reference_7.png"
+    },
+    "_meta": {
+      "title": "Reference 7"
+    }
+  },
+  "106": {
+    "class_type": "ImageScaleToTotalPixels",
+    "inputs": {
+      "upscale_method": "lanczos",
+      "megapixels": 0.35,
+      "resolution_steps": 1,
+      "image": [
+        "7",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Light reference resize 7"
+    }
+  },
+  "8": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "reference_8.png"
+    },
+    "_meta": {
+      "title": "Reference 8"
+    }
+  },
+  "107": {
+    "class_type": "ImageScaleToTotalPixels",
+    "inputs": {
+      "upscale_method": "lanczos",
+      "megapixels": 0.35,
+      "resolution_steps": 1,
+      "image": [
+        "8",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Light reference resize 8"
+    }
+  },
+  "9": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "reference_9.png"
+    },
+    "_meta": {
+      "title": "Reference 9"
+    }
+  },
+  "108": {
+    "class_type": "ImageScaleToTotalPixels",
+    "inputs": {
+      "upscale_method": "lanczos",
+      "megapixels": 0.35,
+      "resolution_steps": 1,
+      "image": [
+        "9",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Light reference resize 9"
+    }
+  },
+  "10": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "reference_10.png"
+    },
+    "_meta": {
+      "title": "Reference 10"
+    }
+  },
+  "109": {
+    "class_type": "ImageScaleToTotalPixels",
+    "inputs": {
+      "upscale_method": "lanczos",
+      "megapixels": 0.35,
+      "resolution_steps": 1,
+      "image": [
+        "10",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Light reference resize 10"
+    }
+  },
+  "20": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "flux-2-klein-base-4b-fp8.safetensors",
+      "weight_dtype": "default"
+    },
+    "_meta": {
+      "title": "Flux.2 Klein 4B Base FP8"
+    }
+  },
+  "21": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_4b.safetensors",
+      "type": "flux2",
+      "device": "default"
+    },
+    "_meta": {
+      "title": "Qwen 3 4B"
+    }
+  },
+  "22": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "full_encoder_small_decoder.safetensors"
+    },
+    "_meta": {
+      "title": "Flux.2 VAE"
+    }
+  },
+  "23": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "Create one photorealistic composition from the supplied visual references. Use the requested subject, product, clothing, logo or style from the correct image.",
+      "clip": [
+        "21",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Prompt"
+    }
+  },
+  "24": {
+    "class_type": "ConditioningZeroOut",
+    "inputs": {
+      "conditioning": [
+        "23",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Zero negative"
+    }
+  },
+  "25": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 60606060
+    },
+    "_meta": {
+      "title": "Seed"
+    }
+  },
+  "26": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "_meta": {
+      "title": "Euler sampler"
+    }
+  },
+  "27": {
+    "class_type": "Flux2Scheduler",
+    "inputs": {
+      "steps": 20,
+      "width": 768,
+      "height": 1024
+    },
+    "_meta": {
+      "title": "Flux.2 Base — 20 steps"
+    }
+  },
+  "28": {
+    "class_type": "EmptyFlux2LatentImage",
+    "inputs": {
+      "width": 768,
+      "height": 1024,
+      "batch_size": 1
+    },
+    "_meta": {
+      "title": "Output size — batch 1"
+    }
+  },
+  "30": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "100",
+        0
+      ],
+      "vae": [
+        "22",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Encode reference 1"
+    }
+  },
+  "40": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "23",
+        0
+      ],
+      "latent": [
+        "30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Positive reference 1"
+    }
+  },
+  "50": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "24",
+        0
+      ],
+      "latent": [
+        "30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Zero reference 1"
+    }
+  },
+  "31": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "101",
+        0
+      ],
+      "vae": [
+        "22",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Encode reference 2"
+    }
+  },
+  "41": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "40",
+        0
+      ],
+      "latent": [
+        "31",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Positive reference 2"
+    }
+  },
+  "51": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "50",
+        0
+      ],
+      "latent": [
+        "31",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Zero reference 2"
+    }
+  },
+  "32": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "102",
+        0
+      ],
+      "vae": [
+        "22",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Encode reference 3"
+    }
+  },
+  "42": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "41",
+        0
+      ],
+      "latent": [
+        "32",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Positive reference 3"
+    }
+  },
+  "52": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "51",
+        0
+      ],
+      "latent": [
+        "32",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Zero reference 3"
+    }
+  },
+  "33": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "103",
+        0
+      ],
+      "vae": [
+        "22",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Encode reference 4"
+    }
+  },
+  "43": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "42",
+        0
+      ],
+      "latent": [
+        "33",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Positive reference 4"
+    }
+  },
+  "53": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "52",
+        0
+      ],
+      "latent": [
+        "33",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Zero reference 4"
+    }
+  },
+  "34": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "104",
+        0
+      ],
+      "vae": [
+        "22",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Encode reference 5"
+    }
+  },
+  "44": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "43",
+        0
+      ],
+      "latent": [
+        "34",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Positive reference 5"
+    }
+  },
+  "54": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "53",
+        0
+      ],
+      "latent": [
+        "34",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Zero reference 5"
+    }
+  },
+  "35": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "105",
+        0
+      ],
+      "vae": [
+        "22",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Encode reference 6"
+    }
+  },
+  "45": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "44",
+        0
+      ],
+      "latent": [
+        "35",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Positive reference 6"
+    }
+  },
+  "55": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "54",
+        0
+      ],
+      "latent": [
+        "35",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Zero reference 6"
+    }
+  },
+  "36": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "106",
+        0
+      ],
+      "vae": [
+        "22",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Encode reference 7"
+    }
+  },
+  "46": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "45",
+        0
+      ],
+      "latent": [
+        "36",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Positive reference 7"
+    }
+  },
+  "56": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "55",
+        0
+      ],
+      "latent": [
+        "36",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Zero reference 7"
+    }
+  },
+  "37": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "107",
+        0
+      ],
+      "vae": [
+        "22",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Encode reference 8"
+    }
+  },
+  "47": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "46",
+        0
+      ],
+      "latent": [
+        "37",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Positive reference 8"
+    }
+  },
+  "57": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "56",
+        0
+      ],
+      "latent": [
+        "37",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Zero reference 8"
+    }
+  },
+  "38": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "108",
+        0
+      ],
+      "vae": [
+        "22",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Encode reference 9"
+    }
+  },
+  "48": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "47",
+        0
+      ],
+      "latent": [
+        "38",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Positive reference 9"
+    }
+  },
+  "58": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "57",
+        0
+      ],
+      "latent": [
+        "38",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Zero reference 9"
+    }
+  },
+  "39": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "109",
+        0
+      ],
+      "vae": [
+        "22",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Encode reference 10"
+    }
+  },
+  "49": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "48",
+        0
+      ],
+      "latent": [
+        "39",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Positive reference 10"
+    }
+  },
+  "59": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "58",
+        0
+      ],
+      "latent": [
+        "39",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Zero reference 10"
+    }
+  },
+  "60": {
+    "class_type": "CFGGuider",
+    "inputs": {
+      "model": [
+        "20",
+        0
+      ],
+      "positive": [
+        "49",
+        0
+      ],
+      "negative": [
+        "59",
+        0
+      ],
+      "cfg": 5.0
+    },
+    "_meta": {
+      "title": "Guidance"
+    }
+  },
+  "61": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "25",
+        0
+      ],
+      "guider": [
+        "60",
+        0
+      ],
+      "sampler": [
+        "26",
+        0
+      ],
+      "sigmas": [
+        "27",
+        0
+      ],
+      "latent_image": [
+        "28",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Generate one image"
+    }
+  },
+  "62": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "61",
+        0
+      ],
+      "vae": [
+        "22",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Decode"
+    }
+  },
+  "63": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "IdentitySeed_Universal10Ref",
+      "images": [
+        "62",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Save image"
+    }
+  }
+}

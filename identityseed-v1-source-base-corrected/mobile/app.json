@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "IdentitySeed",
+    "slug": "identityseed",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "bundleIdentifier": "com.bahti.identityseed",
+      "buildNumber": "1",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "IdentitySeed uses selected visual reference photos for face, body, clothes, products and logos during generation."
+      }
+    },
+    "plugins": ["expo-image-picker"]
+  }
+}
