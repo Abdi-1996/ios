@@ -1,0 +1,71 @@
+name: Build IdentitySeed IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "mobile/**"
+      - ".github/workflows/build-identityseed-ipa.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-unsigned-ipa:
+    name: Build unsigned IPA for Sideloadly
+    runs-on: macos-15
+    defaults:
+      run:
+        working-directory: mobile
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - name: Install JavaScript dependencies
+        run: npm ci
+
+      - name: Generate iOS project
+        env:
+          CI: "1"
+          EXPO_NO_TELEMETRY: "1"
+        run: npx expo prebuild --platform ios --no-install --non-interactive
+
+      - name: Install CocoaPods
+        run: cd ios && pod install --repo-update
+
+      - name: Build iPhone app without a signing certificate
+        run: |
+          xcodebuild \
+            -workspace ios/IdentitySeed.xcworkspace \
+            -scheme IdentitySeed \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath "$RUNNER_TEMP/identityseed-derived" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Pack IPA
+        run: |
+          mkdir -p package/Payload
+          cp -R "$RUNNER_TEMP/identityseed-derived/Build/Products/Release-iphoneos/IdentitySeed.app" package/Payload/
+          cd package
+          ditto -c -k --sequesterRsrc --keepParent Payload ../IdentitySeed-unsigned.ipa
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: IdentitySeed-unsigned-ipa
+          path: mobile/IdentitySeed-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14
